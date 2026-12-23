@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Yassine Kammoun</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="site-name" href="../index.html">Yassine <span>Kammoun</span></a>
+            <p>Mon site personnel · Génie informatique</p>
+        </div>
+        <nav aria-label="Navigation principale">
+            <div class="container nav-links">
+                <a href="../index.html">Accueil</a>
+                <a href="parcours.html">Parcours</a>
+                <a href="competences.html">Compétences</a>
+                <a href="stages.html">Stages</a>
+                <a href="evenements.html">Événements</a>
+                <a href="projets.html">Cours &amp; projets</a>
+                <a href="passions.html">Passions</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="contact.html" class="active" aria-current="page">Contact</a>
+                <a href="iit.html">IIT</a>
+            </div>
+        </nav>
+    </header>
+    <main class="container main-content" id="contenu">
+        <header class="page-heading">
+            <h1>Contact</h1>
+            <p>Une question ou une proposition ? Écrivez-moi.</p>
+        </header>
+        <section class="paper contact-box">
+            <h2>Envoyer un message</h2>
+            <p>Le formulaire prépare un e-mail dans votre application de messagerie. Vous pourrez le relire avant de l'envoyer.</p>
+            <form id="contact-form">
+                <div class="field"><label for="nom">Nom et prénom</label><input id="nom" name="nom" type="text" class="form-control" required maxlength="100" autocomplete="name"></div>
+                <div class="field"><label for="email">Votre adresse e-mail</label><input id="email" name="email" type="email" class="form-control" required autocomplete="email"></div>
+                <div class="field"><label for="sujet">Sujet</label><input id="sujet" name="sujet" type="text" class="form-control" required maxlength="150"></div>
+                <div class="field"><label for="message">Votre message</label><textarea id="message" name="message" class="form-control" rows="6" required maxlength="2000"></textarea></div>
+                <button class="action" type="submit">Préparer l’e-mail</button>
+                <p id="contact-info" class="contact-info" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Yassine Kammoun · Cs Engineer</span>
+            <span>IIT Student — 2026/2027</span>
+        </div>
+    </footer>
+    <script src="../js/contact.js" defer></script>
+</body>
+</html>
