@@ -34,17 +34,48 @@
             <p>Une question ou une proposition ? Écrivez-moi.</p>
         </header>
         <section class="paper contact-box">
-            <h2>Envoyer un message</h2>
-            <p>Le formulaire prépare un e-mail dans votre application de messagerie. Vous pourrez le relire avant de l'envoyer.</p>
-            <form id="contact-form">
-                <div class="field"><label for="nom">Nom et prénom</label><input id="nom" name="nom" type="text" class="form-control" required maxlength="100" autocomplete="name"></div>
-                <div class="field"><label for="email">Votre adresse e-mail</label><input id="email" name="email" type="email" class="form-control" required autocomplete="email"></div>
-                <div class="field"><label for="sujet">Sujet</label><input id="sujet" name="sujet" type="text" class="form-control" required maxlength="150"></div>
-                <div class="field"><label for="message">Votre message</label><textarea id="message" name="message" class="form-control" rows="6" required maxlength="2000"></textarea></div>
-                <button class="action" type="submit">Préparer l’e-mail</button>
-                <p id="contact-info" class="contact-info" role="status"></p>
-            </form>
-        </section>
+
+    <h2>Envoyer un message</h2>
+
+    <p>Remplissez ce formulaire pour me contacter directement.</p>
+
+    <form id="contact-form"
+          action="https://formspree.io/f/mwlbwybd"
+          method="POST">
+
+        <div class="field">
+            <label for="nom">Nom et prénom</label>
+            <input id="nom" name="nom" type="text"
+                   class="form-control" required>
+        </div>
+
+        <div class="field">
+            <label for="email">Votre adresse e-mail</label>
+            <input id="email" name="email" type="email"
+                   class="form-control" required>
+        </div>
+
+        <div class="field">
+            <label for="sujet">Sujet</label>
+            <input id="sujet" name="subject" type="text"
+                   class="form-control" required>
+        </div>
+
+        <div class="field">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message"
+                      class="form-control"
+                      rows="6" required></textarea>
+        </div>
+
+        <button class="action" type="submit">
+            Envoyer le message
+        </button>
+
+        <p id="contact-info" class="contact-info" role="status"></p>
+
+    </form>
+</section>
     </main>
     <footer class="site-footer">
         <div class="container footer-inner">

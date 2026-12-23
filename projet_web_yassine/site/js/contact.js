@@ -1,26 +1,58 @@
-const destinataire = "yasinkammoune38@gmail.com";
-
 const formulaireContact = document.getElementById("contact-form");
 const information = document.getElementById("contact-info");
+const bouton = formulaireContact.querySelector("button");
 
-formulaireContact.addEventListener("submit", function (event) {
+formulaireContact.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    const nom = document.getElementById("nom").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const sujet = document.getElementById("sujet").value.trim();
-    const message = document.getElementById("message").value.trim();
+    const donnees = new FormData(formulaireContact);
 
-    const corps = "Nom : " + nom + "\r\n"
-        + "E-mail : " + email + "\r\n\r\n"
-        + message;
+    // Afficher un message pendant l'envoi
+    information.textContent = "Envoi du message en cours...";
+    information.style.color = "#174d9b";
 
-    const lien = "mailto:" + destinataire
-        + "?subject=" + encodeURIComponent(sujet)
-        + "&body=" + encodeURIComponent(corps);
+    // Désactiver le bouton pendant l'envoi
+    bouton.disabled = true;
+    bouton.textContent = "Envoi en cours...";
 
-    information.textContent = "Votre brouillon va s'ouvrir dans votre application de messagerie. Vérifiez-le avant de l'envoyer.";
+    try {
 
-    window.location.href = lien;
+        const reponse = await fetch(formulaireContact.action, {
+            method: "POST",
+            body: donnees,
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (reponse.ok) {
+
+            // Message de confirmation
+            information.textContent = "Merci ! Votre message a été envoyé avec succès.";
+            information.style.color = "green";
+
+            // Vider les champs du formulaire
+            formulaireContact.reset();
+
+        } else {
+
+            information.textContent = "Une erreur est survenue. Veuillez réessayer.";
+            information.style.color = "red";
+
+        }
+
+    } catch (erreur) {
+
+        // Gestion des erreurs de connexion
+        information.textContent = "Erreur de connexion. Vérifiez votre connexion Internet.";
+        information.style.color = "red";
+
+    } finally {
+
+        // Réactiver le bouton
+        bouton.disabled = false;
+        bouton.textContent = "Envoyer le message";
+
+    }
 });
